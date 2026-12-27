@@ -65,7 +65,7 @@ Every writer receives one branch and worktree created from a recorded integratio
 
 The coordinator owns all aggregate state:
 
-- `docs/PROGRESS.md`, decisions, lessons, issues and continuation state.
+- `docs/PROGRESS.md`, the generated `docs/STATUS.md`, decisions, lessons, issues and continuation state.
 - `docs/sprints/`, `docs/.keel/plan.json`, sessions, token ledger and test points.
 - Shared indexes/maps such as `docs/api/INDEX.md`, technical/code maps, threat-model and playground inventories.
 - Close/chain state, release metadata and central generated output.

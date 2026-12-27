@@ -8,6 +8,7 @@
 - Stack & target platform(s): Markdown, consumed by any AI coding assistant; Python 3 standard library for `keel/scripts/keel_parallel.py`, its tests and `tests/lint-release.py`; GitHub for distribution and releases.
 - License: GPL-3.0-or-later
 - Docs language: English (token economy). The conversation with the user is Spanish.
+- Status language: Spanish (D-047)
 - Security profile: library/component — the packaged helper validates local plans/worktrees and launches only an adapter-provided argv under an explicit cwd; it has no network or model-service code. The confidential-data rule governs every commit.
 - Accessibility: n/a — no user interface. The Markdown is kept readable and structured.
 - i18n: single — English. The skill's *output* language contract is a separate matter, defined inside SKILL.md.
@@ -17,7 +18,7 @@
 - Keel portability: lock only — this repo is the SOURCE of the skill; it does not embed a copy of itself.
 - Assistant config: none (tools: claude) — no `.claude/` package generated for this repo.
 - Models: runtime-selected — no backend is assumed from a product name; real writing backends remain unverified in this repository.
-- Keel baseline: v7.7.0 — this repository authors the version it is on, so the baseline always equals the version being written.
+- Keel baseline: v7.8.0 — this repository authors the version it is on, so the baseline always equals the version being written.
 - Website intent: no
 - Client budget: no — the skill is the user's own product, not client work.
 - User guide: n/a — `README.md` and `INSTALL.md` serve that role for a skill.
@@ -48,19 +49,14 @@ This repository was adopted into its own discipline late (state files created 20
 | 8 Website | n/a — website intent: no | — |
 
 ## Current position
-- Phase: maintenance — **v7.3.0 always enables Claude Code agent teams, runs parallel development at full capacity, and makes the post-update reconciliation mandatory with two standing checks** (D-039). Standing check 1 applied to this repo: `.claude/settings.local.json` created with the flag alone (it did not exist, although the card records Keel writing it for automatic mode). v7.2.0 added the inbound tunnel and the live drive (D-038). v7.0.0 backend acceptance remains incomplete (D-037, `docs/parallel-development-review.md`).
-- Previous states: v7.2.0 (published 2026-10-13) is the Git baseline this change started from; older release history is in `keel/CHANGELOG.md` and Git.
-- v7.3.1 (patch, D-040) published 2026-10-17: the session clock measures parallel development — evidence in `docs/archive/releases/release-v7.3.1.md`.
-- v7.5.0 (minor, D-043): cleanup contract, machines contract, `sweep`. Evidence in `docs/archive/releases/release-v7.5.0.md`.
-- v7.6.0 (minor, D-044, sprint 8 S-013): idle-queue REST and idle-link breaker (issue #30), mandatory `docs/machines/` with standing check 4. Ordered 2026-11-10. Published 2026-11-10: PR #31, tag `v7.6.0` on `c2e8be6`, release by hand with the zip. Evidence in `docs/archive/releases/release-v7.6.0.md`.
-- v7.7.0 (minor, D-045, D-046): PHP range on the card (8.2–8.5 default for distributed code), merged-branch deletion, 24-hour bot-PR sweep, housekeeping pass. Ordered 2026-11-25 ("creamos la release", after v7.7.0 was proposed). Evidence in `docs/release-v7.7.0.md`. **Ready for `main`:** PR develop → main, then tag and release by hand.
-- v7.4.0 (minor, D-042): Parallels playground host, connected sites, `reap-worktrees`, the dead-traces rule. Evidence in `docs/archive/releases/release-v7.4.0.md`.
-- Previous next action: none for v7.3.1. Downstream projects reconcile per Table 3 v7.3.1 at their next session start. Still open from v7.0.0: the isolated backend and generated-hook acceptance described in `docs/parallel-development-review.md`.
+- Phase: maintenance. Released versions, unreleased work and the release verdict are in the generated `docs/STATUS.md`; the evidence of each release is in `docs/archive/releases/` and, for the latest, `docs/release-v7.8.0.md`. S-014 (sprint 9, D-047) added that file and its barriers; it ships in v7.8.0, prepared and not published. Still open from v7.0.0: the isolated backend and generated-hook acceptance in `docs/parallel-development-review.md` (S-011).
+- Next action: publish v7.8.0 when the user orders it: PR `develop` to `main`, tag, GitHub release with the zip, then `keel_status.py --commit`.
 
 ## Open items
 - Unresolved user questions: none
 - Open Design Requests: none
-- Unverified external steps/assets: host-browser access to named sites on `keel-development` (D-042); real writing-backend smoke run in a disposable repository (native or CLI); deterministic scheduling is verified separately and does not prove this.
+- Release blockers: none
+- Unverified external steps/assets: host-browser access to named sites on `keel-development`, accepted (D-048); real writing-backend smoke run in a disposable repository (native or CLI), which the verified deterministic scheduling does not prove, accepted (D-048)
 - Forge issues in progress: none (#30 shipped in v7.6.0)
 - **Published:** v7.3.0 — evidence in `docs/archive/releases/release-v7.3.0.md`. Instructions only: no agent team launched and no project run at `max_workers: max`; evals E28–E30 written, not run.
 - **Reconciliation pending on other projects:** v7.3.0's agent teams flag and `max_workers: max` migration at the next session start; apply the v7.0.0 Table 3 delta only when each project chooses parallel development; v7.1.0's evidence rule at the next static-analysis test point; v7.2.0's inbound-call inventory and live drive at the next test point.
@@ -71,4 +67,4 @@ This repository was adopted into its own discipline late (state files created 20
 - **Notification reach is desktop-only unless Remote Control is connected** — severity: low — review trigger: the first time a real absence goes unnoticed, or if the user wants alerts while away from the building. The native channel covers "walked away from the desk"; an SMTP sender or messaging MCP would be the escalation, and is not built.
 - **This repo has no project-generated `scripts/keel-verify`, `keel-doctor` or `keel-handoff-verify`** — severity: low — review trigger: if this source repository gains a deployed runtime. `tests/lint-release.py` plus the scheduler suite are its mechanical gates; the packaged `keel/scripts/keel_parallel.py` is a skill resource, not this repo's generated project helper.
 
-Last updated: 2026-11-10 — idle-queue REST and machine recipe on develop (D-044); previously 2026-10-16 — v7.3.0 (agent teams flag, full-capacity parallel development, mandatory reconciliation) merged to main, tagged and published as the latest GitHub release
+Last updated: 2026-12-27 — generated release status (D-047); previously 2026-11-10 — idle-queue REST and machine recipe on develop (D-044); previously 2026-10-16 — v7.3.0 (agent teams flag, full-capacity parallel development, mandatory reconciliation) merged to main, tagged and published as the latest GitHub release

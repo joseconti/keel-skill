@@ -236,7 +236,9 @@ Generated with the script, under the same `core.hooksPath` as the other hooks. I
 passes it, runs `scripts/keel-affected-tests --run --base <remote sha>` for each branch being pushed
 (a new branch: the merge-base with the integration branch), and refuses the push when the selection is
 red or the selector failed. A tag push is skipped: a tag is a release, and the release's evidence is
-the full-suite run the Phase 7 gate recorded on the candidate. Bypassing it with `--no-verify` is a
+the full-suite run the Phase 7 gate recorded on the candidate. The same hook runs
+`scripts/keel-status --pre-push`, which refuses a stale `docs/STATUS.md` on the integration branch
+(`references/project-state.md`); it exists on every project, with or without a test suite. Bypassing it with `--no-verify` is a
 user's act, never the assistant's.
 
 ### What does not move

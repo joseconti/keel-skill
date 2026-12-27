@@ -36,6 +36,7 @@ ACTIVE = {"claimed", "launching", "running", "stuck", "awaiting-result", "awaiti
 TERMINAL = {"integrated", "blocked", "failed", "cancelled"}
 AGGREGATE_PREFIXES = (
     "docs/PROGRESS.md",
+    "docs/STATUS.md",
     "docs/decisions.md",
     "docs/lessons-learned.md",
     "docs/issues.md",

@@ -144,6 +144,10 @@ Branches never accumulate (SKILL.md, "Git flow"). Right after a merge, the merge
 - Use `-d`, never `-D`, and never force: if git refuses, the branch holds unmerged work and stays.
 - Report in one line what was deleted.
 
+## Release status (start of every session in a Keel project)
+
+After the fetch, run `scripts/keel-status` on the integration branch. When it notes that the committed file is stale (a tag made on the forge, a push from another machine), run `scripts/keel-status --commit` and push under the card's `Autonomy:`. A missing script or hook is installed per `references/project-state.md` ("`docs/STATUS.md`"), standing check 5.
+
 ## Housekeeping (start of a session, in the bot-PR window)
 
 Nothing that has stopped being useful stays around. This pass runs in the same 24-hour window as the bot-PR sweep, and its outcome goes on the same `.keel-bot-prs-check` line. Each item either deletes what can be rebuilt or reports what only the user can judge, never the other way round, and the whole pass is reported in one line.

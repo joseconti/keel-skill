@@ -2,13 +2,13 @@
 name: keel
 license: GPL-3.0-or-later
 metadata:
-  version: 7.7.0
+  version: 7.8.0
 description: Use this skill for ANY new software project from idea to release — websites, WordPress/WooCommerce plugins, MCP servers, web apps, components, or libraries — and for maintaining what it built (hotfixes, dependency updates, new features). Trigger when the user starts a new project or feature, says "I have an idea for a plugin/site/app", "let's plan this project", brings only a vague one-line idea with no technical background (Keel shapes it and proposes the v1 unprompted), mentions a design handoff, asks for docs or a security review/audit of a Keel project, asks what a project will cost (quote/budget), works forge issues (GitHub/GitLab/...), prepares a release or a hotfix, resumes an in-progress Keel project (any repo with docs/PROGRESS.md), or adopts Keel in an EXISTING project. Do NOT trigger for one-off scripts, quick code questions, or repos not managed by Keel unless the user wants to adopt them. Phases load references on demand; living state makes projects resumable across chats.
 ---
 
 # Keel — project lifecycle (idea → release)
 
-**Keel v7.7.0** — Licensed under GPL-3.0-or-later. *Keel* is the structural backbone laid down first, on which the whole project is built.
+**Keel v7.8.0** — Licensed under GPL-3.0-or-later. *Keel* is the structural backbone laid down first, on which the whole project is built.
 
 ## Skill maintenance — update check & version policy (RUN FIRST, NON-BLOCKING)
 
@@ -294,6 +294,17 @@ The contract holds in every phase and every entry mode — new project, resume, 
 5. **"What is left?" and "how long until it is done?" are QUESTIONS, answered from the plan (UNBREAKABLE).** Read `docs/.keel/plan.json` (regenerate it first if `scripts/keel-verify` reports drift) and answer with: the current sprint's pending slices and their residual hours, the sprint's remaining hours, the remaining hours of each later sprint and the total, every figure labelled as AI working time plus supervision, whether the balance is reconciled, and the deviation so far (actual against original estimate on the finished slices), plus the pace-adjusted remaining-time projection defined in `references/project-state.md`. Nothing is started as part of answering. If the same message also asks for work, the answer comes first, in the same reply. A session that answers this question by starting work, or by describing what it is about to do, has not answered it.
 6. **Opting out belongs to the user, is explicit, and is recorded.** The project card carries `Sprints: on` from the moment the state files exist; it is never asked, because it is the default. It becomes `off` only when the user says, in so many words, that they do not want sprints — and that is a `docs/decisions.md` entry. An inference is never an opt-out: "this is small", "it is only an audit", "we are in maintenance", "the user is in a hurry" all leave it `on`. Under `off` the "what is left" question is still answered, from `docs/PROGRESS.md` open items, saying plainly that there is no time figure because sprints are off.
 7. **It is checked, not trusted.** `scripts/keel-verify` fails when the plan is behind the work (a commit touching anything other than the bookkeeping files that the plan's last update does not include), when a `done` slice carries no `actual_hours`, when an executable parent and child overlap, when an extraction lacks same-checkpoint reconciliation, and when `docs/PROGRESS.md`'s position names no open slice; `scripts/keel-stop-hook` blocks a turn that ends with the plan behind the work. Contracts in `references/project-state.md` ("The sprint plan") and `references/phase-5-development.md` §1a.
+
+## Release status — one generated file, always current (cross-cutting, UNBREAKABLE)
+
+`docs/STATUS.md` says on one page whether a release can start and what is missing, what is in progress, what is done and not released, and every released version. `scripts/keel-status` generates it from the repository; nobody writes it by hand.
+
+- **"Which version are we on?", "what are we working on?", "can we release?" are QUESTIONS.** Run `scripts/keel-status`, answer from its output and stop: no reading of tags, changelog or sprints, and no work started. In a repository without the script, run this skill's own `scripts/keel_status.py` there.
+- **Several repositories, one answer.** Asked from a folder that holds many repositories, run this skill's `scripts/keel_status.py --all <folder>` once: one row per repository. Then act on the one the user picks, under that repository's own rules.
+- **It is never stale.** A push to the integration branch with a stale file is refused by `.githooks/pre-push`; the close-out refreshes it, `scripts/keel-verify` and the stop hook check it, and session start repairs it. Bypassing the hook is the user's act, never the assistant's.
+- **A YES starts nothing.** It means Phase 7 can begin; only the user orders a release.
+
+Full contract in `references/project-state.md` ("`docs/STATUS.md`").
 
 ## Session time — measured, never remembered (cross-cutting, UNBREAKABLE)
 
