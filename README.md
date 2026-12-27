@@ -104,7 +104,8 @@ keel-skill/
     ├── NOTICE             # Copyright notice
     ├── scripts/
     │   ├── keel_clock.py    # Session-clock interval arithmetic (concurrent slices, throughput)
-    │   └── keel_parallel.py # Deterministic rolling scheduler and worker-state validator
+    │   ├── keel_parallel.py # Deterministic rolling scheduler and worker-state validator
+    │   └── keel_status.py   # Generates docs/STATUS.md: released, in progress, releasable (--all: many repos)
     └── references/        # Phase reference files, loaded on demand
         ├── keel-maintenance.md
         ├── project-state.md

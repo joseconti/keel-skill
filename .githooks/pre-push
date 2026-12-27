@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a push that leaves docs/STATUS.md stale on develop.
+# Installed per clone with: git config core.hooksPath .githooks
+exec python3 -B "$(git rev-parse --show-toplevel)/keel/scripts/keel_status.py" --pre-push
