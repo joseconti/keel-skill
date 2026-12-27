@@ -1,4 +1,4 @@
-# Keel Manifest — v7.7.0
+# Keel Manifest — v7.8.0
 
 One file, three tables, one purpose: looking ONLY at this file, a session can tell (1) whether a project contains everything Keel requires at its current phase, (2) which skill files changed in which Keel version — so after an update it knows exactly what to re-read, without interpreting the changelog — and (3) what concrete actions each version asks of an existing project (the reconciliation delta).
 
@@ -107,29 +107,29 @@ After an update, re-read `SKILL.md`, the current phase's reference, and THIS fil
 
 | Skill file | Last changed in |
 |---|---|
-| `SKILL.md` | v7.7.0 |
-| `MANIFEST.md` | v7.7.0 |
-| `CHANGELOG.md` | v7.7.0 |
+| `SKILL.md` | v7.8.0 |
+| `MANIFEST.md` | v7.8.0 |
+| `CHANGELOG.md` | v7.8.0 |
 | `scripts/keel_clock.py` | v7.3.1 |
-| `scripts/keel_parallel.py` | v7.5.0 |
-| `scripts/keel_status.py` | v7.7.0 |
-| `references/keel-maintenance.md` | v7.7.0 |
+| `scripts/keel_parallel.py` | v7.8.0 |
+| `scripts/keel_status.py` | v7.8.0 |
+| `references/keel-maintenance.md` | v7.8.0 |
 | `references/notifications.md` | v7.6.0 |
-| `references/parallels-development.md` | v7.6.0 |
+| `references/parallels-development.md` | v7.8.0 |
 | `references/playground-recipes.md` | v7.4.0 |
 | `references/inbound-tunnel.md` | v7.2.0 |
-| `references/test-automation.md` | v7.4.0 |
-| `references/maintenance.md` | v7.3.0 |
+| `references/test-automation.md` | v7.8.0 |
+| `references/maintenance.md` | v7.8.0 |
 | `references/guide-theme.md` | v3.2.1 |
 | `references/assistant-config.md` | v7.7.0 |
-| `references/phase-5-development.md` | v7.7.0 |
-| `references/phase-7-release.md` | v7.7.0 |
-| `references/project-state.md` | v7.7.0 |
-| `references/phase-1-discovery.md` | v7.7.0 |
+| `references/phase-5-development.md` | v7.8.0 |
+| `references/phase-7-release.md` | v7.8.0 |
+| `references/project-state.md` | v7.8.0 |
+| `references/phase-1-discovery.md` | v7.8.0 |
 | `references/phase-2-functional-spec.md` | v7.7.0 |
-| `references/adoption.md` | v7.0.0 |
+| `references/adoption.md` | v7.8.0 |
 | `references/estimation-budget.md` | v7.0.0 |
-| `references/parallel-development.md` | v7.5.0 |
+| `references/parallel-development.md` | v7.8.0 |
 | `references/phase-6-documentation.md` | v5.2.0 |
 | `references/phase-3-design-handoff.md` | v3.5.0 |
 | `references/phase-4-faithful-build.md` | v5.2.0 |
@@ -229,6 +229,7 @@ What the reconciliation APPLIES, version by version, for every version newer tha
 | v7.5.0 | MINOR: **Whoever creates something removes it when its use ends.** **(1)** Refresh the lock block: it gains the cleanup contract. **(2)** Copy the installed skill's `scripts/keel_parallel.py` over `scripts/keel-parallel` (new `sweep`, `sweep-hook`, `sweep-install`). **(3)** Declare a lease on each of this project's own Parallels or Docker machines (`references/parallels-development.md`, "Machines: contract"), or propose deleting those no longer needed; never touch another project's. **(4)** Once per machine, with the user's OK, run `sweep-install` and register the printed session-start command. |
 | v7.6.0 | MINOR: **An idle queue rests; every machine has a rebuild recipe.** **(1)** Refresh the lock block (stamp only). **(2)** Regenerate `scripts/keel-continue` per `references/project-state.md` (point 3a: read `queue.workable` from `docs/.keel/plan.json` before claiming a brake, REST on an idle queue, the `idle-links-<repo-key>` breaker; the launch `exec`s `claude`), `scripts/keel-chain-check` (row 7c), and the plan generator so `plan.json` carries `queue`; add `waiting_on` to every slice parked on a person or an event. Then `scripts/keel-chain-check --smoke`, since the launcher changed. **(3)** Standing check 4, NOT declinable: where the project uses any machine, write `docs/machines/` (`recipe.md`, the files and scripts it uses, and on `parallels-shared` the shared VM's documents in `docs/machines/keel-development/` at the VM's `keel-base-rev`) from the running machine; move anything a machine depends on out of temporary directories and out of folders beside the VM; add the `docs/machines/` drift check to `scripts/keel-verify`. **(4)** Link the recipe from `docs/PROGRESS.md`. |
 | v7.7.0 | MINOR: **PHP has a declared range, merged branches are deleted, bot pull requests are merged.** **(1)** Refresh the lock block: it gains the branch and PHP lines. **(2)** Add `.keel-bot-prs-check` to `.gitignore`. **(3)** Add the card line `PHP range:`: `n/a no PHP` where the project has no PHP; otherwise ask who runs the code (many sites → 8.2–8.5 at minimum, wider welcome; one client → that server's version) and record the answer; existing `Requires PHP` headers and `composer.json` follow the recorded floor in the next slice that touches them, and a narrowing is a D-entry. **(4)** Where `.github/dependabot.yml` exists, add `target-branch: "develop"` to each update entry; retarget open bot PRs that point at `main`/`master` to `develop`. **(5)** Run the branch-hygiene and housekeeping passes once now (`references/keel-maintenance.md`): delete branches fully merged into `develop`, turn on the forge's automatic deletion of merged branches only where `develop` and `main`/`master` are protected (otherwise leave it off: the release PR's head is `develop`), move earlier release records to `docs/archive/releases/`, keep only the current artifact in `dist/`, and report forgotten PRs, stashes, processes and scheduled tasks. **(6)** Add to `scripts/keel-verify` the 200-line limit on `docs/PROGRESS.md` and the stack's unused-dependency and unused-code detectors as advisories; group Dependabot updates weekly where it is configured. |
+| v7.8.0 | MINOR: **One generated status file that cannot go stale.** **(1)** Refresh the lock block: its text changed. **(2)** Copy the installed skill's `scripts/keel_status.py` to `scripts/keel-status` (executable) and `scripts/keel_parallel.py` over `scripts/keel-parallel` where the project carries it. **(3)** Add `scripts/keel-status --pre-push` to `.githooks/pre-push`, creating the hook where there is none and keeping what it already runs, and set `core.hooksPath` to `.githooks`. **(4)** Regenerate `scripts/keel-close` (step 3 runs `--commit` before the push), `scripts/keel-verify` (`--check`, `core.hooksPath` and the hook's line) and `scripts/keel-stop-hook` (rule 1) per `references/project-state.md`. **(5)** Add `Release blockers:` to the open items of `docs/PROGRESS.md`; a pending item the USER has accepted gets the mark `accepted (D-0XX)`, never on the assistant's own initiative. Move release history out of `docs/PROGRESS.md`. Optional card line `Status language:`. **(6)** Run `scripts/keel-status --commit` on the integration branch. A project released without tags is told to tag what is published. **(7)** Standing check 5 from now on. **(8)** A project with `docs/machines/recipe.md` may record drift the user accepted as `recipe-drift-accepted` with its D-entry (`references/parallels-development.md`). |
 | v7.4.0 | MINOR: **Parallels hosts the playground where it works, and nothing dead stays behind.** **(1)** Copy the installed skill's `scripts/keel_parallel.py` over `scripts/keel-parallel` (new `reap-worktrees`). **(2)** Add the card line `Playground host:`, filled from detection (`references/parallels-development.md`, "Choosing the host"). **(3)** Where `prlctl` works and the playground is on Docker, classify the project with the hosting test and add ONE migration row to the batched plan: an accepted row is recorded as `Playground migration pending` and runs at the start of the next work on the project, deleting this project's Docker resources only after verification, never with a global prune. A refusal is a D-entry. Without Parallels: `n/a`. **(4)** Standing check 3 from now on: card line, migration row, and `reap-worktrees` once per repository when no run is in flight. **(5)** A project on `parallels-shared` generates `scripts/keel-site`, and one with partner sites lists them in the technical plan. |
 
 ## Maintenance (part of EVERY release — no exceptions)
