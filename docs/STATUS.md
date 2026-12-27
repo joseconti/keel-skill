@@ -4,8 +4,7 @@
 
 ## ¿Se puede lanzar versión?
 
-**SÍ, no hay bloqueos conocidos.**
-En el changelog y sin tag: v7.8.0. Está pendiente de publicar, o se publicó sin tag.
+**NADA QUE LANZAR: no hay cambios publicables desde v7.8.0.**
 
 SÍ significa que se puede empezar la release; las comprobaciones completas se pasan igualmente antes de publicar.
 
@@ -13,21 +12,16 @@ SÍ significa que se puede empezar la release; las comprobaciones completas se p
 
 - Sprint 6: Keel v7.0.0 — safe rolling parallel development with isolated workers and serialized integration
   - S-011 Implement the approved parallel-development action plan and major-version migration: esperando: a real isolated writing backend to run the acceptance, accepted (D-048)
-- Sprint 9: One generated status file that is always current
-  - S-015 Release v7.8.0: esperando: release order from the user (merge to main, tag, publication)
 
-Siguiente: publish v7.8.0 when the user orders it: PR `develop` to `main`, tag, GitHub release with the zip, then `keel_status.py --commit`.
+## Hecho y sin publicar (desde v7.8.0)
 
-## Hecho y sin publicar (desde v7.7.0)
+Nada.
 
-- 3677a34 · 2026-12-27 · release: prepare Keel v7.8.0
-- 3b3d3ae · 2026-12-27 · feat: docs/STATUS.md, one generated file with released versions, work in progress and the release verdict (S-014, D-047)
-- 0eebdc6 · 2026-12-10 · fix(verify): accepted recipe drift is a recorded waiver (recipe-drift-accepted + D-entry), so keel-close is not blocked forever by immutable history
-
-## Versiones publicadas (78)
+## Versiones publicadas (79)
 
 | Versión | Fecha | Resumen |
 |---|---|---|
+| v7.8.0 | 2026-12-27 | One generated file answers which version we are on and whether a release is due |
 | v7.7.0 | 2026-11-26 | Every project that writes PHP has a declared PHP range |
 | v7.6.0 | 2026-11-10 | REST, a third launcher verdict: chaining no longer loops on empty sessions |
 | v7.5.0 | 2026-11-01 | Cleanup contract in the lock block |
