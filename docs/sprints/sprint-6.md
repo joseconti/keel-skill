@@ -15,6 +15,7 @@ slices:
     actual_hours: 2.5
     actual_source: estimated
     depends_on: []
+    waiting_on: a real isolated writing backend to run the acceptance, accepted (D-048)
     criteria: []
     execution:
       write_paths: [keel/, tests/, docs/, README.md, INSTALL.md, .github/, .gitignore, .gitattributes]

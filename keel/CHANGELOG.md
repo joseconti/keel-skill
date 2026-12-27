@@ -1771,3 +1771,28 @@ portability lock.
 - Release-linter checks 20 and 21.
 
 **Minor update. Reconciliation:** `MANIFEST.md` Table 3, v7.7.0.
+
+## 7.8.0
+
+### Added
+
+- **One generated file answers which version we are on and whether a release is due.** `docs/STATUS.md`
+  shows whether a release can start and what is missing, the work in progress, what is done and not
+  released, and every released version. `scripts/keel-status` (`keel/scripts/keel_status.py`) generates
+  it from tags, commits, sprints, `docs/PROGRESS.md` and the changelog; asked, the assistant runs it,
+  answers and stops.
+- **It cannot go stale unnoticed.** `.githooks/pre-push` refuses a push to the integration branch that
+  leaves it stale, hand-edited or missing. `keel-close` refreshes it, `keel-verify` and the stop hook
+  check it, session start repairs it, and standing check 5 installs all of it in existing projects.
+- **`--all <dir>` reports every repository in a folder**, one row each: verdict, last version,
+  unreleased changes, proposed number and what is missing.
+- New open-items line `Release blockers:`, optional card line `Status language:`, and the mark
+  `accepted (D-0XX)`, the only way a pending item stops blocking the verdict.
+- `tests/test_status_file.py` and release-linter check 22.
+
+### Fixed
+
+- **Accepted recipe drift no longer blocks the close-out forever.** Drift in immutable history that the
+  user accepted is recorded as `recipe-drift-accepted` with its D-entry, and `keel-verify` honours it.
+
+**Minor update. Reconciliation:** `MANIFEST.md` Table 3, v7.8.0.

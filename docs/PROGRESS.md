@@ -18,7 +18,7 @@
 - Keel portability: lock only — this repo is the SOURCE of the skill; it does not embed a copy of itself.
 - Assistant config: none (tools: claude) — no `.claude/` package generated for this repo.
 - Models: runtime-selected — no backend is assumed from a product name; real writing backends remain unverified in this repository.
-- Keel baseline: v7.7.0 — this repository authors the version it is on, so the baseline always equals the version being written.
+- Keel baseline: v7.8.0 — this repository authors the version it is on, so the baseline always equals the version being written.
 - Website intent: no
 - Client budget: no — the skill is the user's own product, not client work.
 - User guide: n/a — `README.md` and `INSTALL.md` serve that role for a skill.
@@ -49,14 +49,14 @@ This repository was adopted into its own discipline late (state files created 20
 | 8 Website | n/a — website intent: no | — |
 
 ## Current position
-- Phase: maintenance. Released versions, unreleased work and the release verdict are in the generated `docs/STATUS.md`; the evidence of each release is in `docs/archive/releases/` and, for the latest, `docs/release-v7.7.0.md`. S-014 (sprint 9, D-047) added that file and its barriers; it is unreleased. Still open from v7.0.0: the isolated backend and generated-hook acceptance in `docs/parallel-development-review.md` (S-011).
-- Next action: the user decides whether S-011's pending backend acceptance blocks the next release; then publish it when ordered (v7.8.0 proposed), with its changelog entry, `MANIFEST.md` Table 3 row and Table 2 versions.
+- Phase: maintenance. Released versions, unreleased work and the release verdict are in the generated `docs/STATUS.md`; the evidence of each release is in `docs/archive/releases/` and, for the latest, `docs/release-v7.8.0.md`. S-014 (sprint 9, D-047) added that file and its barriers; it ships in v7.8.0, prepared and not published. Still open from v7.0.0: the isolated backend and generated-hook acceptance in `docs/parallel-development-review.md` (S-011).
+- Next action: publish v7.8.0 when the user orders it: PR `develop` to `main`, tag, GitHub release with the zip, then `keel_status.py --commit`.
 
 ## Open items
-- Unresolved user questions: does the pending real-backend acceptance (S-011, D-037) block the next release, or is it accepted as pending?
+- Unresolved user questions: none
 - Open Design Requests: none
 - Release blockers: none
-- Unverified external steps/assets: host-browser access to named sites on `keel-development` (D-042); real writing-backend smoke run in a disposable repository (native or CLI), which the verified deterministic scheduling does not prove
+- Unverified external steps/assets: host-browser access to named sites on `keel-development`, accepted (D-048); real writing-backend smoke run in a disposable repository (native or CLI), which the verified deterministic scheduling does not prove, accepted (D-048)
 - Forge issues in progress: none (#30 shipped in v7.6.0)
 - **Published:** v7.3.0 — evidence in `docs/archive/releases/release-v7.3.0.md`. Instructions only: no agent team launched and no project run at `max_workers: max`; evals E28–E30 written, not run.
 - **Reconciliation pending on other projects:** v7.3.0's agent teams flag and `max_workers: max` migration at the next session start; apply the v7.0.0 Table 3 delta only when each project chooses parallel development; v7.1.0's evidence rule at the next static-analysis test point; v7.2.0's inbound-call inventory and live drive at the next test point.

@@ -502,3 +502,10 @@
 - Alternatives considered: a file the agent maintains (rejected: that is what drifts); refreshing it in a commit hook (rejected: a commit cannot contain its own entry, and amending from a hook breaks rebases); a CI check only (rejected: it reports after the stale file is already published).
 - Consequence: no version bump or changelog entry, none ordered. The lock-block text changed under the v7.7.0 stamp, so projects pick it up at the next release, which needs its `MANIFEST.md` Table 3 row. This repository's own verdict is NO until the user decides on S-011.
 - Not checked: Windows; the barriers in `keel-close`, `keel-verify` and the stop hook are contracts each project generates, and only the script and the `pre-push` hook were run here.
+
+## D-048 — Three old pending items accepted as not blocking; v7.8.0 ordered (2026-12-27)
+
+- Context: the first generated status of this repository said NO for three items open across several releases: S-011 (parallel-development acceptance, open since v7.0.0), its real writing-backend smoke run, and host-browser access to named sites on `keel-development`. The user was asked whether to accept the three so they do not block, and to prepare v7.8.0, and answered yes.
+- Decision: the three stay open and carry the mark `accepted (D-048)`. The next version is v7.8.0, minor: a new required file, script and hook, compatible with existing projects.
+- Alternatives considered: closing S-011 (rejected: its acceptance has not been run); holding the release until it is (not chosen by the user).
+- Consequence: the acceptance covers these three items only. Capability-gated serial fallback for model writing stays as D-037 left it.
