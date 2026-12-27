@@ -17,7 +17,8 @@ keel/
 ├── NOTICE
 ├── scripts/
 │   ├── keel_clock.py
-│   └── keel_parallel.py
+│   ├── keel_parallel.py
+│   └── keel_status.py
 └── references/
     ├── keel-maintenance.md
     ├── phase-1-discovery.md

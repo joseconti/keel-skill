@@ -11,6 +11,8 @@ Verification is phase-aware and condition-aware: read the project card and phase
 | Path (in the project) | What it is / template source | Required from | Condition |
 |---|---|---|---|
 | `docs/PROGRESS.md` | Living state: project card, phase status, position, deferred items (template: `references/project-state.md`) | Phase 1 step 0a | Always |
+| `docs/STATUS.md` | Generated release status: can a release start and what is missing, work in progress, done and not released, every released version. Written only by `scripts/keel-status --commit`, on the integration branch (`references/project-state.md`, "`docs/STATUS.md`") | Phase 1 step 0a (first commit) | Always |
+| `scripts/keel-status` + its `.githooks/pre-push` line + `core.hooksPath` set | Executable byte-for-byte copy of the installed skill's `scripts/keel_status.py`; the hook runs `--pre-push` and refuses a push that leaves `docs/STATUS.md` stale. Standing check 5 of every reconciliation — **never declinable** | Phase 1 step 0a | Always |
 | `docs/decisions.md` | Append-only decision log (same template source) | Phase 1 step 0a | Always |
 | `docs/lessons-learned.md` | Append-only problem→solution log (same) | Phase 1 step 0a | Always |
 | `docs/sessions.md` | One row per working session, appended by `scripts/keel-time end`: clock-read start and end, wall-clock, paused and active hours, what was planned, the slices done with estimated vs measured hours, the deviation, what was left unfinished, baseline remaining hours, the summed slice hours, maximum concurrency, throughput, and the projection with its basis (`pace` or `throughput`) or its explicit unavailability (template: `references/project-state.md` "Session time") | Phase 1 step 0a | Unless `Sprints: off` |
@@ -110,6 +112,7 @@ After an update, re-read `SKILL.md`, the current phase's reference, and THIS fil
 | `CHANGELOG.md` | v7.7.0 |
 | `scripts/keel_clock.py` | v7.3.1 |
 | `scripts/keel_parallel.py` | v7.5.0 |
+| `scripts/keel_status.py` | v7.7.0 |
 | `references/keel-maintenance.md` | v7.7.0 |
 | `references/notifications.md` | v7.6.0 |
 | `references/parallels-development.md` | v7.6.0 |

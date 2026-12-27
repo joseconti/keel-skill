@@ -295,6 +295,17 @@ The contract holds in every phase and every entry mode — new project, resume, 
 6. **Opting out belongs to the user, is explicit, and is recorded.** The project card carries `Sprints: on` from the moment the state files exist; it is never asked, because it is the default. It becomes `off` only when the user says, in so many words, that they do not want sprints — and that is a `docs/decisions.md` entry. An inference is never an opt-out: "this is small", "it is only an audit", "we are in maintenance", "the user is in a hurry" all leave it `on`. Under `off` the "what is left" question is still answered, from `docs/PROGRESS.md` open items, saying plainly that there is no time figure because sprints are off.
 7. **It is checked, not trusted.** `scripts/keel-verify` fails when the plan is behind the work (a commit touching anything other than the bookkeeping files that the plan's last update does not include), when a `done` slice carries no `actual_hours`, when an executable parent and child overlap, when an extraction lacks same-checkpoint reconciliation, and when `docs/PROGRESS.md`'s position names no open slice; `scripts/keel-stop-hook` blocks a turn that ends with the plan behind the work. Contracts in `references/project-state.md` ("The sprint plan") and `references/phase-5-development.md` §1a.
 
+## Release status — one generated file, always current (cross-cutting, UNBREAKABLE)
+
+`docs/STATUS.md` says on one page whether a release can start and what is missing, what is in progress, what is done and not released, and every released version. `scripts/keel-status` generates it from the repository; nobody writes it by hand.
+
+- **"Which version are we on?", "what are we working on?", "can we release?" are QUESTIONS.** Run `scripts/keel-status`, answer from its output and stop: no reading of tags, changelog or sprints, and no work started. In a repository without the script, run this skill's own `scripts/keel_status.py` there.
+- **Several repositories, one answer.** Asked from a folder that holds many repositories, run this skill's `scripts/keel_status.py --all <folder>` once: one row per repository. Then act on the one the user picks, under that repository's own rules.
+- **It is never stale.** A push to the integration branch with a stale file is refused by `.githooks/pre-push`; the close-out refreshes it, `scripts/keel-verify` and the stop hook check it, and session start repairs it. Bypassing the hook is the user's act, never the assistant's.
+- **A YES starts nothing.** It means Phase 7 can begin; only the user orders a release.
+
+Full contract in `references/project-state.md` ("`docs/STATUS.md`").
+
 ## Session time — measured, never remembered (cross-cutting, UNBREAKABLE)
 
 Sprints say how long the work SHOULD take. Without a clock at both ends of every session nobody knows how long it DID take, so the deviation — the only number that tells the user whether a plan can be trusted, and the only thing that makes the next estimate better — was never computed, and `actual_hours` were written from the session's impression of itself. A model has no sense of elapsed time at all: it does not know what time it is, and it cannot tell a ten-minute slice from a two-hour one by recollection. So time is read, never estimated, and it is read by a script, never composed inline.
