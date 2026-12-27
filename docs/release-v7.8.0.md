@@ -25,4 +25,9 @@ regenerated them yet. Windows was not tried.
 
 ## Publication
 
-Not published: it waits for the user's order.
+Published on 2026-12-27. The user merged PR #34 (`develop` into `main`); `develop` stayed on GitHub. Tag
+`v7.8.0` is on the merge commit `07177d1`, whose tree equals `develop`'s. GitHub Actions is disabled, so
+the release was created by hand with `gh release create v7.8.0`, marked Latest, with `keel-v7.8.0.zip`
+attached (779042 bytes), built from the tag (`git archive v7.8.0 keel`, 52 entries, no errors). The
+asset was downloaded back and its SHA-256 matches:
+`7fb210448e15fa79184be8d53a75a37bb7b4440d3f7e025dd316153b9c381d5e`.

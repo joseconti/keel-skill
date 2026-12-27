@@ -49,8 +49,8 @@ This repository was adopted into its own discipline late (state files created 20
 | 8 Website | n/a — website intent: no | — |
 
 ## Current position
-- Phase: maintenance. Released versions, unreleased work and the release verdict are in the generated `docs/STATUS.md`; the evidence of each release is in `docs/archive/releases/` and, for the latest, `docs/release-v7.8.0.md`. S-014 (sprint 9, D-047) added that file and its barriers; it ships in v7.8.0, prepared and not published. Still open from v7.0.0: the isolated backend and generated-hook acceptance in `docs/parallel-development-review.md` (S-011).
-- Next action: publish v7.8.0 when the user orders it: PR `develop` to `main`, tag, GitHub release with the zip, then `keel_status.py --commit`.
+- Phase: maintenance. Released versions, unreleased work and the release verdict are in the generated `docs/STATUS.md`; the evidence of each release is in `docs/archive/releases/` and, for the latest, `docs/release-v7.8.0.md`. S-014 (sprint 9, D-047) added that file and its barriers; it shipped in v7.8.0. Still open from v7.0.0: the isolated backend and generated-hook acceptance in `docs/parallel-development-review.md` (S-011).
+- Next action: none for v7.8.0. Downstream projects reconcile per `MANIFEST.md` Table 3 v7.8.0 at their next session start; watch the first one that regenerates `keel-close`, `keel-verify` and the stop hook.
 
 ## Open items
 - Unresolved user questions: none
