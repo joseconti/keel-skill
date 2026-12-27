@@ -4,25 +4,23 @@
 
 ## ¿Se puede lanzar versión?
 
-**NO.**
-Propuesta: v7.8.0 (minor, cambios: 2). El número lo decide el usuario.
-
-Falta:
-- S-011 Implement the approved parallel-development action plan and major-version migration (en curso)
-- sin verificar: host-browser access to named sites on `keel-development` (D-042)
-- sin verificar: real writing-backend smoke run in a disposable repository (native or CLI), which the verified deterministic scheduling does not prove
+**SÍ, no hay bloqueos conocidos.**
+En el changelog y sin tag: v7.8.0. Está pendiente de publicar, o se publicó sin tag.
 
 SÍ significa que se puede empezar la release; las comprobaciones completas se pasan igualmente antes de publicar.
 
 ## En qué se está trabajando
 
 - Sprint 6: Keel v7.0.0 — safe rolling parallel development with isolated workers and serialized integration
-  - S-011 Implement the approved parallel-development action plan and major-version migration: en curso
+  - S-011 Implement the approved parallel-development action plan and major-version migration: esperando: a real isolated writing backend to run the acceptance, accepted (D-048)
+- Sprint 9: One generated status file that is always current
+  - S-015 Release v7.8.0: esperando: release order from the user (merge to main, tag, publication)
 
-Siguiente: the user decides whether S-011's pending backend acceptance blocks the next release; then publish it when ordered (v7.8.0 proposed), with its changelog entry, `MANIFEST.md` Table 3 row and Table 2 versions.
+Siguiente: publish v7.8.0 when the user orders it: PR `develop` to `main`, tag, GitHub release with the zip, then `keel_status.py --commit`.
 
 ## Hecho y sin publicar (desde v7.7.0)
 
+- 3677a34 · 2026-12-27 · release: prepare Keel v7.8.0
 - 3b3d3ae · 2026-12-27 · feat: docs/STATUS.md, one generated file with released versions, work in progress and the release verdict (S-014, D-047)
 - 0eebdc6 · 2026-12-10 · fix(verify): accepted recipe drift is a recorded waiver (recipe-drift-accepted + D-entry), so keel-close is not blocked forever by immutable history
 
