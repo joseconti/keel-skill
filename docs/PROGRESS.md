@@ -50,7 +50,7 @@ This repository was adopted into its own discipline late (state files created 20
 
 ## Current position
 - Phase: maintenance. Released versions, unreleased work and the release verdict are in the generated `docs/STATUS.md`; the evidence of each release is in `docs/archive/releases/` and, for the latest, `docs/release-v7.8.0.md`. S-014 (sprint 9, D-047) added that file and its barriers; it shipped in v7.8.0. Still open from v7.0.0: the isolated backend and generated-hook acceptance in `docs/parallel-development-review.md` (S-011).
-- Next action: none for v7.8.0. Downstream projects reconcile per `MANIFEST.md` Table 3 v7.8.0 at their next session start; watch the first one that regenerates `keel-close`, `keel-verify` and the stop hook.
+- Next action: **publishing v7.8.1 is the user's order to give.** The first downstream project to reconcile (MCP Content Manager, 2026-12-31) found two real defects in v7.8.0's status file and they are FIXED on `develop` (S-016, D-049): the integration branch is now found by its real name whatever its case, with `keel.integrationBranch` honoured first, and any `sprint-*.md` is read rather than numbered ones only. Until a release goes out, every project on v7.8.0 whose integration branch is not all lower case has a status file that **cannot be written while all three of its modes exit 0** — which is why this is worth a release rather than a wait. That project is holding its `Keel baseline:` at v7.7.0 and has the whole thing recorded in its D-446.
 
 ## Open items
 - Unresolved user questions: none

@@ -509,3 +509,35 @@
 - Decision: the three stay open and carry the mark `accepted (D-048)`. The next version is v7.8.0, minor: a new required file, script and hook, compatible with existing projects.
 - Alternatives considered: closing S-011 (rejected: its acceptance has not been run); holding the release until it is (not chosen by the user).
 - Consequence: the acceptance covers these three items only. Capability-gated serial fallback for model writing stays as D-037 left it.
+
+## D-049 — Two measured defects in v7.8.0's status file, fixed; a third was retracted at source
+- Date / phase: 2026-12-31 · maintenance, sprint 10 / S-016
+- Decision: fix `keel/scripts/keel_status.py` so that (1) the integration branch is found by its REAL
+  name whatever its case, with `git config keel.integrationBranch` honoured first, and (2) any
+  `docs/sprints/sprint-*.md` is read, not only numbered ones. **No version bump and no changelog
+  entry:** the user ordered the fix on 2026-12-31; publishing it is a separate order he has not given.
+- Why: found by using v7.8.0 on his own MCP Content Manager repository the day after it shipped, and
+  measured there (that project's D-446, D-447, L-156). The first defect is the serious one and it
+  fails toward green: probing `refs/heads/develop` in lower case RESOLVES against a branch named
+  `Develop` on a case-insensitive filesystem, so the function returned a string that never equalled
+  the branch the repository was on, and `--commit` refused while `--check` and `--pre-push` exited 0
+  — four of the five barriers the release advertises reporting success while protecting nothing. The
+  second silently empties "In progress" and the unfinished-slice blockers wherever sprints are not
+  numbered (measured: 0 of 30+ files matched), leaving the verdict resting on `Release blockers:`
+  alone. Neither is visible in THIS repository, which is why the fixtures never caught them: the
+  branch here is `develop` and the sprints are numbered.
+- Alternatives rejected (and why): matching the candidate with an exact `for-each-ref` pattern alone
+  — on a case-sensitive filesystem `develop` would simply miss and the search would fall through to
+  `main`, writing the status file on the RELEASE branch, which is worse than refusing; patching the
+  copy in the reporting project — Table 1 row 3 requires it byte for byte and the patch would be lost
+  at the next update.
+- Not checked: no mutant was run against the green (the three reds were each observed first, which
+  is the evidence the rule asks for); the case-sensitive-filesystem reasoning is argued from the
+  source and not executed on such a machine; `--all <dir>` was not exercised over a repository whose
+  branch is `Develop`; and the rest of the file was not audited — the defects came from using it.
+- One papercut reported and NOT fixed here, because it is outside what was ordered: running
+  `python3 -m unittest discover -s tests` writes `keel/scripts/__pycache__`, and
+  `tests/lint-release.py` then FAILS the tree as unreleasable over exactly those two `.pyc` files.
+  Running with `-B` (or `PYTHONDONTWRITEBYTECODE=1`) avoids it, and the caches this session created
+  were deleted. A one-line change to however the suite is invoked would close it for good.
+- Supersedes: none

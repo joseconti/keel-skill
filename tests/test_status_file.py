@@ -216,6 +216,58 @@ class StatusFile(unittest.TestCase):
         self.assertEqual(self.run_status("--check").returncode, 0)
         self.assertIn("NOTE on feature", self.live())
 
+    def test_the_integration_branch_is_found_by_its_real_name_whatever_its_case(self):
+        """A branch named `Develop` is the integration branch, and the file is written on it.
+
+        Measured on a real project the day after v7.8.0 shipped: probing `refs/heads/develop` in
+        lower case RESOLVES against `Develop` on a case-insensitive filesystem, so the function
+        returned the string "develop", which never equals the branch the repository is actually on.
+        Every mode then stood down with a SUCCESS code — `--commit` refusing while `--check` and
+        `--pre-push` exited 0 — so four of the five barriers reported success and protected nothing.
+        On a case-sensitive filesystem the same probe misses and the search falls through to `main`,
+        the release branch, which is worse. This test fails for one of those two reasons on either
+        kind of filesystem, which is why it is written as "the file exists afterwards".
+        """
+        # Two steps, because this is the very collision under test: on a case-insensitive
+        # filesystem `git branch -m develop Develop` refuses with "a branch named 'Develop'
+        # already exists", which is the ref store telling us the two names are one entry.
+        self.git("branch", "-m", "develop", "keel-tmp-rename")
+        self.git("branch", "-m", "keel-tmp-rename", "Develop")
+        self.commit("fix: a bug", "app.py")
+        done = self.run_status("--commit", "--offline")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertTrue((self.repo / "docs" / "STATUS.md").is_file(),
+                        "docs/STATUS.md was not written on Develop: " + done.stdout + done.stderr)
+        self.assertEqual(self.run_status("--check").returncode, 0, "committed file should be current")
+        self.commit("feat: more", "app.py")
+        self.assertEqual(self.run_status("--check").returncode, 1,
+                         "--check must now see the file as stale, not answer N/A")
+
+    def test_the_configured_integration_branch_wins(self):
+        """`keel.integrationBranch` is the knob a generated `scripts/keel-close` already reads."""
+        self.git("branch", "-m", "develop", "Trunk")  # no case collision here
+        self.git("config", "keel.integrationBranch", "Trunk")
+        self.commit("fix: a bug", "app.py")
+        done = self.run_status("--commit", "--offline")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertTrue((self.repo / "docs" / "STATUS.md").is_file(),
+                        "docs/STATUS.md was not written on Trunk: " + done.stdout + done.stderr)
+
+    def test_sprint_files_are_not_only_the_numbered_ones(self):
+        """`sprint-R.md`, `sprint-v5.2.md`, `sprint-SEEDS.md` are sprint files too.
+
+        Measured: 0 of 30+ sprint files matched in a real project, so no sprint was read at all —
+        "In progress" was always empty and the unfinished-slice blockers were never derived.
+        """
+        self.write("docs/sprints/sprint-v5.2.md",
+                   SPRINT.format(sprint="in-progress", slice="in-progress", waiting="null")
+                   .replace("sprint: 1", "sprint: v5.2").replace("S-001", "R-515")
+                   .replace("First slice", "Undo in one click"))
+        self.commit("fix: half", "app.py")
+        out = self.live()
+        self.assertIn("**NO.**", out)
+        self.assertIn("- R-515 Undo in one click (in progress)", out)
+
     def test_survey_of_several_repositories(self):
         self.commit("fix: a bug", "app.py")
         plain = Path(self.tmp.name) / "plain"

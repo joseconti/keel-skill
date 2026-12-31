@@ -97,9 +97,27 @@ def key(version: str) -> tuple[int, ...]:
 
 
 def integration_branch() -> str:
-    for name in ("develop", "main", "master"):
-        if git("rev-parse", "--verify", "-q", f"refs/heads/{name}", check=False):
-            return name
+    """The real name of the branch this file is maintained on.
+
+    Two things here are the fix for a measured defect, not style. The branch names are ENUMERATED
+    and the candidates matched against them, case ignored, and what comes back is the REAL name --
+    because probing `refs/heads/develop` by path resolves against a branch called `Develop` on a
+    case-insensitive filesystem, and the string `"develop"` it then returned never equalled the
+    branch the repository was actually on. Every mode stood down with a SUCCESS code: `--commit`
+    refusing while `--check` and `--pre-push` exited 0, so four of the five barriers reported
+    success and protected nothing. Probing with an exact pattern instead would have been worse on
+    the other kind of filesystem: `develop` would simply miss and the search would fall through to
+    `main`, the release branch. And `keel.integrationBranch` is read FIRST, because a generated
+    project's `scripts/keel-close` already reads that knob and only this script ignored it.
+    """
+    asked = git("config", "--get", "keel.integrationBranch", check=False).strip()
+    real = [b for b in git("for-each-ref", "--format=%(refname:short)", "refs/heads").splitlines() if b]
+    for candidate in [asked] if asked else ["develop", "main", "master"]:
+        for name in real:
+            if name.lower() == candidate.lower():
+                return name
+    if asked:
+        raise StatusError(f"keel.integrationBranch is {asked} but this repository has no such branch")
     raise StatusError("no develop, main or master branch here")
 
 
@@ -244,13 +262,18 @@ def scalar(raw: str) -> str:
 def sprints(source: Source) -> list[dict]:
     found = []
     for path in source.files:
-        name = re.match(r"^docs/sprints/sprint-(\d+)\.md$", path)
+        # Any label, not only digits: a project naming its sprints `sprint-R.md`, `sprint-v5.2.md`
+        # or `sprint-SEEDS.md` had ZERO matches under the old `(\d+)`, so no sprint was read at all
+        # -- "In progress" was always empty and the unfinished-slice blockers were never derived,
+        # leaving the verdict resting on the `Release blockers:` line alone (measured: 0 of 30+).
+        name = re.match(r"^docs/sprints/sprint-(.+)\.md$", path)
         if not name:
             continue
         front = re.match(r"^---\n(.*?)\n---", source.read(path), re.S)
         if not front:
             continue
-        sprint = {"n": int(name.group(1)), "goal": "", "status": "", "slices": []}
+        label = name.group(1)
+        sprint = {"n": label, "goal": "", "status": "", "slices": []}
         section = ""
         # A folded value (">-") is joined onto its key's line first.
         text = re.sub(r"^( *)([\w-]+:) *[>|][+-]?\n((?:\1 +\S.*(?:\n|$))+)",
@@ -273,7 +296,13 @@ def sprints(source: Source) -> list[dict]:
         sprint["active"] = bool(sprint["open"]) and (
             sprint["status"] == "in-progress" or any(s["status"] == "in-progress" for s in sprint["open"]))
         found.append(sprint)
-    return sorted(found, key=lambda s: s["n"])
+    # Numbered sprints first, in numeric order; then the rest by name, so `sprint-10.md` never
+    # sorts before `sprint-9.md` and a named sprint never crashes the sort.
+    def order(sprint: dict) -> tuple:
+        label = sprint["n"]
+        return (0, int(label), "") if label.isdigit() else (1, 0, label)
+
+    return sorted(found, key=order)
 
 
 def line_of(text: str, label: str) -> str:
