@@ -4,7 +4,8 @@
 
 ## ¿Se puede lanzar versión?
 
-**NADA QUE LANZAR: no hay cambios publicables desde v7.8.0.**
+**SÍ, no hay bloqueos conocidos.**
+Propuesta: v7.8.1 (patch, cambios: 1). El número lo decide el usuario.
 
 SÍ significa que se puede empezar la release; las comprobaciones completas se pasan igualmente antes de publicar.
 
@@ -13,9 +14,11 @@ SÍ significa que se puede empezar la release; las comprobaciones completas se p
 - Sprint 6: Keel v7.0.0 — safe rolling parallel development with isolated workers and serialized integration
   - S-011 Implement the approved parallel-development action plan and major-version migration: esperando: a real isolated writing backend to run the acceptance, accepted (D-048)
 
+Siguiente: **publishing v7.8.1 is the user's order to give.** The first downstream project to reconcile (MCP Content Manager, 2026-12-31) found two real defects in v7.8.0's status file and they are FIXED on `develop` (S-016, D-049): the integration branch is now found by its real name whatever its case, with `keel.integrationBranch` honoured first, and any `sprint-*.md` is read rather than numbered ones only. Until a release goes out, every project on v7.8.0 whose integration branch is not all lower case has a status file that **cannot be written while all three of its modes exit 0** — which is why this is worth a release rather than a wait. That project is holding its `Keel baseline:` at v7.7.0 and has the whole thing recorded in its D-446.
+
 ## Hecho y sin publicar (desde v7.8.0)
 
-Nada.
+- 9beed64 · 2026-12-31 · fix(S-016): the status file finds the real branch name and reads every sprint file
 
 ## Versiones publicadas (79)
 
