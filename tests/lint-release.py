@@ -475,6 +475,7 @@ idle_problems = [
         ("project-state.md: the launcher reads the queue (point 3a)", "3a. **Then read the queue, before claiming either brake**" in project_state),
         ("project-state.md: the idle-link breaker file", "idle-links-<repo-key>" in project_state),
         ("project-state.md: chain-check row 7c", "7c. **The launcher rests on an idle queue.**" in project_state),
+        ("project-state.md: the stop hook reads the same queue (row 7d)", "7d. **The stop hook reads the same queue as the launcher.**" in project_state),
         ("project-state.md: the launch execs claude", "exec claude --model" in project_state),
         ("SKILL.md: the closed list has five reasons", "CLOSED list of five" in skill and "CLOSED list of four" not in skill),
         ("notifications.md: an idle rest is notified", "RESTED on an idle queue" in notif),

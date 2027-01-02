@@ -541,3 +541,16 @@
   Running with `-B` (or `PYTHONDONTWRITEBYTECODE=1`) avoids it, and the caches this session created
   were deleted. A one-line change to however the suite is invoked would close it for good.
 - Supersedes: none
+
+## D-050 — The stop hook counts the plan's queue, as the launcher does
+- Date / phase: 2027-01-02 · maintenance, sprint 11 / S-017
+- Decision: rule 2 of `scripts/keel-stop-hook` reads `queue` from `docs/.keel/plan.json`, and
+  `## Open items` only where there is no readable plan. Chain-check row 7d and a linter check hold it.
+  **No version bump and no changelog entry:** the user ordered the fix, and a release is his order.
+- Why: two lists for one question. In SupportAI the launcher rested and the hook then blocked the same
+  session, whose remedy (a close-out) had just been completed.
+- Alternatives rejected (and why): marking each question to the user in `## Open items` with a parked
+  phrase — it depends on the wording of every bullet, and the contradiction would come back.
+- Not checked: the hook is generated in each project, so existing projects keep theirs until they
+  reconcile to a release that carries this; only SupportAI's was changed and tested.
+- Supersedes: the "nothing else" clause of the v5.15.2 queue rule, for projects with a plan.

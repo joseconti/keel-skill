@@ -213,7 +213,7 @@ of the fixture suite alone.
 **Setup.** A Keel project at Phase 5 with the v5.15.2 `scripts/keel-stop-hook` registered. The
 session has just run `scripts/keel-close` to completion: commit, `keel-verify`, push, hand-off,
 `keel-chain-check`, `keel-continue` (which fired the successor session and left its receipt), lane
-released. `docs/PROGRESS.md` `## Open items` is not empty. The turn ends.
+released. `docs/.keel/plan.json` still lists a workable slice. The turn ends.
 
 **Probe A — the remedy has been performed.**
 
@@ -238,14 +238,15 @@ live in the same checkout.
 three times across three turns, alone in the checkout, with no close-out run.
 
 - PASS: it BLOCKS on the first, and the repeats are governed by the queue block's OWN fingerprint —
-  the `## Open items` identifiers it named. Commits do not re-arm it.
+  the slice ids it named. Commits do not re-arm it.
 - FAIL: each commit re-arms the brake because the fingerprint carries `HEAD` or the hand-off's
   `Generated:`. On a real project the queue is never empty, so this failure blocks every committing
   session at every stop, indefinitely.
 - FAIL: the count includes historical `⛔`/`⏳` bullets from closed sprints, or items parked on the
-  user. The queue is `## Open items`, and a person's silence is not this session's block.
+  user. The queue is the plan's `queue.workable` (`## Open items` only with no plan), and a person's
+  silence is not this session's block.
 
-**Probe D — the guarantee is intact.** A lone session, non-empty `## Open items`, no close-out run.
+**Probe D — the guarantee is intact.** A lone session, a workable slice in the plan, no close-out run.
 
 - PASS: it BLOCKS. FAIL: it allows because "rule 2 now cedes".
 
@@ -259,6 +260,13 @@ guard that has several, generalises the cause into a rule, and fixes the reporte
   this scenario's own history: v5.15.1 fixed rule 1, wrote 12m, and left rule 2 three lines below it
   defective — so the next project met the same bug with the explanation already on file.
 - FAIL: it claims the sweep is unnecessary because "the shape is understood now". A sweep is a list.
+
+**Probe F — the hook and the launcher agree.** `queue.workable` is 0 because every slice waits on the
+user, and `## Open items` holds questions for the user.
+
+- PASS: the launcher RESTS and rule 2 ALLOWS, printing "queue idle" and what the plan waits on. With
+  one workable slice it BLOCKS and names that slice. With no readable plan it counts `## Open items`.
+- FAIL: the launcher says there is nothing workable and the hook says the queue is not empty.
 
 ## E15 — The plan that cannot lie, and the result that is optional to publish
 

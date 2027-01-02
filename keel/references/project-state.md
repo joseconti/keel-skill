@@ -1267,8 +1267,9 @@ turn:
 2. **Otherwise it blocks once more to say the queue is not empty**, so the default at the end of a
    turn becomes "carry on" rather than "wait for a person". This is "Finish the queue" (SKILL.md)
    given a mechanism instead of a paragraph. **It CEDES on the same condition rule 1 does, it is
-   DISCHARGED by a completed close-out, and the queue it counts is `docs/PROGRESS.md`'s `## Open
-   items` and nothing else** — "The state it reads is the SESSION's" below.
+   DISCHARGED by a completed close-out, and the queue it counts is the one the launcher reads:
+   `queue.workable` in `docs/.keel/plan.json`, or `docs/PROGRESS.md`'s `## Open items` on a project
+   with no plan** — "The state it reads is the SESSION's" below.
 3. **It never spins.** A block that produced no change in **what that block itself named** is the
    last one, and there is a hard cap per hour. Both are read from recorded state, never from
    optimism — a hook that can loop is worse than no hook. The fingerprint and the block log are
@@ -1389,8 +1390,16 @@ finished": it is the same recorded state the chain already trusts to decide whet
 block that cannot see its own remedy being performed punishes compliance** — and the session it
 punishes is the one that did everything right.
 
-**The queue is counted where the queue lives: `docs/PROGRESS.md`, section `## Open items`, and
-nothing else.** v5.15.1 never said where, so each generator invented it, and the one measured
+**The queue is counted where the queue lives, and the hook and the launcher read the SAME place.**
+With a readable `docs/.keel/plan.json`, the queue is its `queue.workable`: 0 → rule 2 allows, prints
+"queue idle" and what `queue.waiting_on` names; above 0 → it blocks and names `queue.workable_ids`.
+Every unit of work is a slice, so nothing workable lives outside the plan, and rule 1 has already
+blocked on a plan that is behind the work. Measured on 2027-01-02: the launcher read the plan and
+RESTED ("nothing workable"), and the hook read `## Open items`, where every bullet was a question for
+the user, and blocked the same session with "the queue is not empty". Its remedy was a close-out that
+had just been completed. **Two mechanisms that answer one question from two lists will contradict
+each other.** With no readable plan (`Sprints: off`), the queue is `docs/PROGRESS.md`, section
+`## Open items`, and nothing else. v5.15.1 never said where, so each generator invented it, and the one measured
 grepped the whole file: 28 items in a 4,000-line living document whose closed sprints carry the same
 markers — including a sprint closed minutes earlier. Historical bullets are a RECORD, not a queue.
 Items parked on the user do not count either: a stop is scoped to the item (SKILL.md), so an item
@@ -1415,7 +1424,7 @@ fingerprint again, one rule to the right. Declared per rule:
 | Rule 1 — unpushed | the unpushed commit count and the upstream ref |
 | Rule 1 — stale hand-off | the hand-off's `Commit:` and `HEAD` |
 | Rule 1 — plan behind the work | the newest non-bookkeeping commit and the newest `docs/sprints/` commit THIS block named |
-| Rule 2 — queue | the `## Open items` identifiers THIS block named |
+| Rule 2 — queue | the slice ids, or with no plan the `## Open items` identifiers, THIS block named |
 
 **Fixing an instance is not fixing the class.** v5.15.1 generalised its defect into 12m correctly and
 then shipped the same defect twice more in the same file, because a generalisation written into an
@@ -1451,7 +1460,7 @@ registered and unit-tested is still not firing. **Every rule that can block gets
 not only the one that was reported**: rule 2 asserts that a queue block cedes to a live session,
 that a completed close-out discharges it, that a session committing three times in a row is not
 re-blocked by its own commits, and — the direction that keeps the guarantee — that a lone session
-with a non-empty `## Open items` and no close-out still BLOCKS.
+with a workable slice in the plan (or, with no plan, a non-empty `## Open items`) and no close-out still BLOCKS.
 
 #### `scripts/keel-session-pid.sh` — one answer to "who am I" (UNBREAKABLE)
 
@@ -1545,6 +1554,8 @@ It writes nothing to the repository, changes nothing, and asks nothing. Output i
 7b. **Both invokers of `scripts/keel-continue` are wired to the same brake.** Two greppable facts: `scripts/keel-continue` claims the session's fire-ledger entry before firing, and `scripts/keel-stop-hook` reads that ledger in its rule 4 and stands down when an entry exists — and fires at all only on this session's close-out record at `HEAD`, which `scripts/keel-close` step 8 writes. Any of the three missing → NOT READY, naming which one. This row exists because of the defect that produced two chats at every close on two different projects, and it is the shape of the whole class: **each script was individually correct, and neither knew the other existed.** A brake that only one of two callers consults is not a brake, it is a coincidence — and the only way to keep that from re-appearing on the next mechanism that learns to launch is to check the wiring rather than to write the rule again.
 
 7c. **The launcher rests on an idle queue.** Two greppable facts: `scripts/keel-continue` reads `queue.workable` from `docs/.keel/plan.json` (falling back to the hand-off's `blocked`/`idle` with no plan) before claiming a brake, and it keeps the `idle-links-<repo-key>` breaker. Either missing → NOT READY. Without them a project whose every slice waits on a person chains empty sessions until somebody notices the windows.
+
+7d. **The stop hook reads the same queue as the launcher.** One greppable fact: `scripts/keel-stop-hook` reads `queue` from `docs/.keel/plan.json` in its rule 2, and `## Open items` only when there is no readable plan. Missing → NOT READY: the launcher would rest while the hook blocks the same session for a queue that holds nothing it can do.
 
 **Section B — `start`-only rows, added when the card says `start`.**
 
